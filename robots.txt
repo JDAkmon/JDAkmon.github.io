@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://jdakmon.github.io/sitemap.xml
+Sitemap: https://jdakmon.github.io/type-dojo/sitemap.xml
