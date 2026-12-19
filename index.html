@@ -3,29 +3,186 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Type Dojo teaches Pokémon type matchups with guided lessons, verified move examples, memory hooks, and personal practice.">
-  <title>Type Dojo · Pokémon type training</title>
+  <title>Pokémon move coverage planner and matchup lessons · Type Dojo</title>
+  <meta name="description" content="Compare up to four Pokémon move types across three generations of type charts. Find shared resistances, check each matchup, and see what a new move would cover.">
   <link rel="canonical" href="https://jdakmon.github.io/">
   <meta name="google-adsense-account" content="ca-pub-8628518362396901">
-  <link rel="stylesheet" href="https://jdakmon.github.io/type-dojo/src/site-info.css">
-  <link rel="icon" type="image/svg+xml" href="https://jdakmon.github.io/type-dojo/favicon.svg">
+  <link rel="stylesheet" href="/type-dojo/src/coverage.css">
+  <link rel="icon" type="image/svg+xml" href="/type-dojo/favicon.svg">
+  <script type="module" src="/type-dojo/src/coverage-page.js"></script>
 </head>
-<body class="info-page">
-  <a class="info-brand" href="https://jdakmon.github.io/type-dojo/"><span class="info-ball" aria-hidden="true"></span>type<span>dojo</span></a>
-  <main>
-    <h1>Learn the matchups. Trust your instincts.</h1>
-    <p class="info-intro">Type Dojo is a Pokémon type-learning adventure for teens and adults, from your first Water-versus-Fire lesson to dual-type battle decisions.</p>
-    <section class="info-card"><h2>A little practice, a useful picture</h2><p>A Water-type move beats Fire because water puts out fire. Ground stops Electric because the attack is grounded. Type Dojo pairs the game rules with memorable stories, then asks you to apply them in practice.</p><p>The Ground Zero course introduces a few types at a time. Later chapters cover immunities and dual types: two weaknesses can make 4× damage, two resistances can make ¼×, and an immunity always makes the total zero.</p><p><a href="https://jdakmon.github.io/type-dojo/#learn">Start the Ground Zero course →</a></p></section>
-    <h2>A first lesson: read the arrow correctly</h2><p>Type effectiveness compares an attacking move with the target’s defending type. Read “Water → Fire” as a Water attack hitting a Fire target. It gives a 2× multiplier. Reverse the arrow, and Fire → Water gives ½×. The Pokémon using the move can have a different type from that move, so identify the attack before looking up the defender.</p><p>Neutral damage is 1×; an immunity is 0×. Do not assume every advantage reverses into a resistance. Fighting → Normal is 2×, but Normal → Fighting is 1×. Learning the direction prevents a common beginner mistake.</p>
-    <h2>Two defending types? Multiply.</h2><p>A Rock attack against Fire/Flying meets two weaknesses: 2 × 2 = 4×. A Grass attack against the same types meets two resistances: ½ × ½ = ¼×. Water against Grass/Ground balances a resistance and a weakness: ½ × 2 = 1×.</p><p>An immunity changes the result completely. Electric attacks Water for 2×, but Ground for 0×, so Electric against Water/Ground is 2 × 0 = 0×. This calculation describes the standard type multiplier, not the number of HP an attack will remove.</p>
-    <details><summary>Try it: Grass attacks Water/Ground. What happens?</summary><p>Grass is super effective against both Water and Ground. Multiply 2 × 2 to get 4×. Compare this with Electric into the same target: its Ground immunity makes that attack 0×.</p></details>
-    <h2>Follow the reading path</h2><ul class="guide-links"><li><a href="https://jdakmon.github.io/type-dojo/guides/type-effectiveness.html">Type effectiveness: read the attack, then the defender</a><p>Learn the direction of the type chart, the four basic multipliers, and how to remember your first matchups.</p></li><li><a href="https://jdakmon.github.io/type-dojo/guides/type-immunities.html">Type immunities: learn the zeroes without guessing</a><p>Understand the standard type immunities, their direction, and the generation changes that affect them.</p></li><li><a href="https://jdakmon.github.io/type-dojo/guides/dual-types.html">Dual-type damage: multiply both matchups</a><p>Calculate 4× weaknesses, ¼× resistances, neutral combinations, and immunities with worked examples.</p></li><li><a href="https://jdakmon.github.io/type-dojo/guides/generation-differences.html">Generation differences: which type chart should you learn?</a><p>Compare Generation I, Generations II–V, and Generation VI onward, with the matchups that changed.</p></li></ul><p>Each guide includes explanations, worked examples, common mistakes, and a self-check. You can read them without signing in or enabling JavaScript, then put the ideas into practice in the trainer.</p>
-    <h2>The right rules for your games</h2><p>Choose Generation I, Generations II–V, or Generation VI onward. Each chart era has its own progress records. Examples name actual moves, their source game, and how the exact Pokémon learns them, with links to the evidence.</p>
-    <h2>Practice what still feels tricky</h2><p>Your personal study plan revisits specific mistakes and contrasts them with similar matchups. Spaced reviews ask you to remember later, while move-choice battles turn chart knowledge into a decision. Your progress stays in your browser, with export and import for backups.</p>
-    <p><a href="https://jdakmon.github.io/type-dojo/">Open Type Dojo</a> · <a href="https://jdakmon.github.io/type-dojo/#library">Explore the type library</a> · <a href="https://jdakmon.github.io/type-dojo/#chart">See the matchup chart</a></p>
-    <p>Exercises focus on the standard main-series type chart. Actual battle damage also depends on move power, STAB, abilities, stats, and other game mechanics.</p>
-    <p>Type Dojo is an unofficial fan project. Pokémon names, characters, and images belong to their respective owners.</p>
+<body>
+  <a class="skip" href="#main">Skip to the planner</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Type Dojo home"><span aria-hidden="true"></span>type<b>dojo</b></a>
+    <nav aria-label="Main">
+      <a href="/type-dojo/type-chart.html">Type chart</a>
+      <a href="/type-dojo/guides/index.html">Guides</a>
+      <a href="/type-dojo/about.html">About</a>
+      <a class="trainer" href="/type-dojo/">Open trainer ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Pokémon move coverage planner</h1>
+    <p class="intro">Which opponents resist every move you have? Pick up to four attack types and see what each one adds.</p>
+    <section class="planner" aria-label="Coverage planner">
+      <div id="plan-controls" hidden>
+        <div class="row">
+          <label for="plan-era">Type chart</label>
+          <select id="plan-era">
+            <option value="1">Generation I</option>
+            <option value="2">Generations II–V</option>
+            <option value="6" selected>Generation VI onward</option>
+          </select>
+        </div>
+        <div class="row"><h2 id="choices-label">Move types</h2><span id="move-count"></span></div>
+        <a href="#coverage-summary" id="plan-preview"></a>
+        <div id="move-choices" role="group" aria-labelledby="choices-label"></div>
+        <div class="links">
+          <button type="button" id="copy-plan">Copy plan link</button>
+          <button type="button" id="reset-plan">Reset example</button>
+        </div>
+        <p id="plan-message" role="status"></p>
+        <input id="plan-link" aria-label="Plan link" readonly hidden>
+        <span class="visually-hidden" id="plan-status" role="status"></span>
+      </div>
+      <div id="coverage-summary" tabindex="-1"><h2>Water + Grass</h2>
+    <p class="chart-era">Gen VI+ · 18 single-type defenders</p>
+    <div class="coverage-meter" aria-hidden="true"><span class="poor" style="flex:2"></span><span class="even" style="flex:12"></span><span class="strong" style="flex:4"></span></div>
+    <dl class="coverage-stats"><div><dt>Below 1×</dt><dd>2</dd></div><div><dt>Neutral</dt><dd>12</dd></div><div><dt>Super effective</dt><dd>4</dd></div></dl>
+    <p class="coverage-gaps">Your best hit is below 1× against Grass and Dragon.</p><div class="suggestion">
+    <h3>Try adding Fighting</h3>
+    <p>Brings Grass and Dragon up to at least 1×.</p>
+    <p>New 2× hits against Normal, Ice, Dark, and Steel.</p>
+    <button hidden type="button" data-add="Fighting">+ Add Fighting</button></div>
+    <a href="#breakdown">Compare all 18 defenders ↓</a></div>
+    </section>
+    <noscript><p>This worked example uses Water and Grass under the modern chart. You can read the full table and lessons below. Enable JavaScript to compare your own moves.</p></noscript>
+    <p class="scope">Each move gets its own turn against a single defending type. The best column takes the highest type multiplier. Move power, abilities and whether one Pokémon can learn the whole set are separate questions.</p>
+    <section class="reading" id="breakdown" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare each move</h2>
+      <p>Read across one defender’s row. A 0× means that move fails against the type. A ½× means it still lands, but the defender resists it. On a narrow screen, scroll the table sideways to compare more moves.</p>
+      <div id="coverage-table" tabindex="0" role="region" aria-label="Move multipliers by defending type"><table>
+    <caption>Gen VI+ · Best of Water, Grass</caption>
+    <thead><tr><th scope="col">Target</th><th scope="col"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/water.svg"> Water</th><th scope="col"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/grass.svg"> Grass</th><th scope="col">Best</th></tr></thead>
+    <tbody><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/normal.svg"> Normal</th>
+      <td>1×</td><td>1×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/fire.svg"> Fire</th>
+      <td>2×</td><td>½×</td>
+      <td class="advantage">2×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/water.svg"> Water</th>
+      <td>½×</td><td>2×</td>
+      <td class="advantage">2×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/electric.svg"> Electric</th>
+      <td>1×</td><td>1×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/grass.svg"> Grass</th>
+      <td>½×</td><td>½×</td>
+      <td class="gap">½×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/ice.svg"> Ice</th>
+      <td>1×</td><td>1×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/fighting.svg"> Fighting</th>
+      <td>1×</td><td>1×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/poison.svg"> Poison</th>
+      <td>1×</td><td>½×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/ground.svg"> Ground</th>
+      <td>2×</td><td>2×</td>
+      <td class="advantage">2×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/flying.svg"> Flying</th>
+      <td>1×</td><td>½×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/psychic.svg"> Psychic</th>
+      <td>1×</td><td>1×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/bug.svg"> Bug</th>
+      <td>1×</td><td>½×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/rock.svg"> Rock</th>
+      <td>2×</td><td>2×</td>
+      <td class="advantage">2×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/ghost.svg"> Ghost</th>
+      <td>1×</td><td>1×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/dragon.svg"> Dragon</th>
+      <td>½×</td><td>½×</td>
+      <td class="gap">½×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/dark.svg"> Dark</th>
+      <td>1×</td><td>1×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/steel.svg"> Steel</th>
+      <td>1×</td><td>½×</td>
+      <td class="">1×</td>
+    </tr><tr>
+      <th scope="row"><img width="18" height="18" alt="" src="/type-dojo/assets/type-emoji/fairy.svg"> Fairy</th>
+      <td>1×</td><td>1×</td>
+      <td class="">1×</td>
+    </tr></tbody></table></div>
+      <details>
+        <summary>How does the planner suggest a move?</summary>
+        <p>First it counts how many defenders currently resist or ignore every selected attack. It tries each remaining type and favors the one that brings the most of those targets up to 1× or higher. Among ties, it picks the type that adds the most new 2× targets. Exact ties follow type-chart order.</p>
+        <p>Choose a move for the opponent you actually need to beat. A type that adds three new weaknesses can still leave you stuck against the one defender you expect to see.</p>
+      </details>
+    </section>
+    <article class="reading lesson">
+      <h2>One open move slot. What would you add?</h2>
+      <p>Suppose your two attacking options are Water and Grass. You keep running into a Dragon-type opponent. A friend suggests Electric because lightning beats Water. Would that solve your problem?</p>
+      <p>Start with the <a href="/?era=6&amp;moves=Water,Grass">Water and Grass plan</a>. Find Dragon in the table. Both attacks do ½×. Then look at the Water row. Grass already gives you a 2× hit there. Adding Electric improves your options against Flying, but Dragon still resists all three attacks.</p>
+      <details>
+        <summary>Which third move hits both of the original gaps for 2×?</summary>
+        <p><a href="/?era=6&amp;moves=Water,Grass,Ice">Add Ice</a>. It hits both Grass and Dragon for 2×. It also gives you a new advantage over Flying. Ice hits Ground for 2× too, but both of your original moves already did that. Count each newly covered defender once.</p>
+        <p>As a check, the number of super-effective targets goes from four to seven, and the number that resist the entire set drops from two to zero.</p>
+        <p>Why does the modern planner suggest <a href="/?era=6&amp;moves=Water,Grass,Fighting">Fighting</a>? It also clears both gaps, with neutral hits on Grass and Dragon. It adds four new 2× targets instead of three, bringing your total to eight. If Dragon is the reason you opened the planner, Ice gives you the stronger hit on that particular target.</p>
+      </details>
+      <h3>When two impressive moves do the same job</h3>
+      <p>Try <a href="/?era=6&amp;moves=Dark,Ghost">Dark and Ghost</a>. Both hit Psychic and Ghost for 2×. Counting the two attack rows separately makes that look like four advantages. Put them together and you still have just two targets. Now look at the Normal row. Ghost does 0× there, while Dark lands a neutral hit. A move can earn its slot by getting past an immunity even when it adds no new 2× hits.</p>
+      <details>
+        <summary>What changes if you take this pair back to Generation V?</summary>
+        <p>Check <a href="/?era=2&amp;moves=Dark,Ghost">the earlier pair</a> against Steel. Both moves are resisted in Generations II–V. From Generation VI onward, both land for 1×. The pair’s list of super-effective hits stays exactly the same, even though one important obstacle disappears.</p>
+      </details>
+      <h3>Why the best column can mislead you against two types</h3>
+      <p>Consider <a href="/?era=6&amp;moves=Electric,Ice">Electric and Ice</a> against Water/Ground. The Water row gives Electric a 2× hit and the Ground row gives Ice a 2× hit. You cannot combine those two wins in one turn.</p>
+      <p>Follow the <em>same move</em> through both types. Electric gives 2 × 0 = 0×. Ice gives ½ × 2 = 1×. The best available hit is neutral. A Grass move would give 2 × 2 = 4×. Try a different pair in the <a href="/type-dojo/#chart">dual-type calculator</a>.</p>
+      <p>For practice, pick one resisted row in your own plan, cover the table and predict a move that fixes it. Check the new result before you try the next one.</p>
+    </article>
+    <section class="reading more">
+      <h2>Practice the part that caught you out</h2>
+      <div class="paths">
+        <a href="/type-dojo/#learn"><strong>Which way does the chart go?</strong>Start with three types in Ground Zero.</a>
+        <a href="/type-dojo/type-chart.html"><strong>What beats this type?</strong>Look up attack and defense side by side.</a>
+        <a href="/type-dojo/guides/chart-vs-battle.html"><strong>Why did a move fail in battle?</strong>Check abilities, move exceptions and game rules.</a>
+        <a href="/type-dojo/guides/dual-types.html"><strong>Why did 2× become 1×?</strong>Work through two defending types.</a>
+      </div>
+    </section>
+    <section class="reading sources">
+      <h2>How to check a result</h2>
+      <p>Type Dojo uses the same era-specific rules for this table and the trainer. Compare a row with the <a href="https://sg.portal-pokemon.com/game/type-chart/">official modern chart</a> or inspect the historical matchup tables for <a href="https://github.com/pret/pokered/blob/master/data/types/type_matchups.asm">Red and Blue</a> and <a href="https://github.com/pret/pokecrystal/blob/master/data/types/type_matchups.asm">Crystal</a>. The <a href="/type-dojo/guides/generation-differences.html">generation guide</a> explains which rules to choose.</p>
+      <p>Maintained by <a href="/type-dojo/about.html">JDAkmon</a>. Found an unexpected multiplier? Include your plan link and the defending type in a <a href="https://github.com/JDAkmon/type-dojo/issues">correction report</a>.</p>
+    </section>
   </main>
-  <footer><a href="https://jdakmon.github.io/type-dojo/privacy.html">Privacy</a><a href="https://jdakmon.github.io/type-dojo/about.html">About &amp; contact</a><a href="https://github.com/JDAkmon/type-dojo">Source code</a></footer>
+  <footer>
+    <p>Type Dojo is an independent Pokémon fan project. Type symbols by <a href="https://github.com/jdecked/twemoji">Twemoji contributors</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <nav aria-label="Site information"><a href="/type-dojo/about.html">About &amp; contact</a><a href="/type-dojo/privacy.html">Privacy</a><a href="/type-dojo/guides/index.html">Learning guides</a></nav>
+  </footer>
 </body>
 </html>
